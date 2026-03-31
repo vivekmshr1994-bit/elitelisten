@@ -1408,7 +1408,7 @@ background:#e5661f;
         </button>
         <button class="btn btn-whatsapp btn-large" onclick="window.open('https://wa.me/918800792198', '_blank')">
             <i class="fab fa-whatsapp"></i> WhatsApp
-        </button>
+       </button>
     </div>
 </div>
 <div id="elite-full-catalog-isolated">
