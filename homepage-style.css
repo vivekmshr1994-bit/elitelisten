@@ -1,0 +1,403 @@
+/* ================= ROOT VARIABLES ================= */
+
+:root{
+--primary:#0E76FD;
+--secondary:#0A2540;
+--accent:#00D3A7;
+--bg:#F7FAFE;
+--surface:#fff;
+--text:#607693;
+--success:#2BC787;
+--danger:#FF6B6B;
+
+--radius:12px;
+--container:1200px;
+
+--shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+/* ================= BASE ================= */
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:var(--bg);
+color:var(--secondary);
+line-height:1.6;
+}
+
+.container{
+max-width:var(--container);
+margin:auto;
+padding:0 20px;
+}
+
+.grid{
+display:grid;
+gap:24px;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.section{
+padding:60px 0;
+}
+
+.subtle{
+color:var(--text);
+font-size:0.95rem;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:12px 18px;
+border-radius:8px;
+font-weight:600;
+text-decoration:none;
+cursor:pointer;
+border:none;
+}
+
+.btn-primary{
+background:#006400;
+color:#fff;
+}
+
+.btn-primary:hover{
+background:#FF7F2A;
+}
+
+.btn-outline{
+border:2px solid #006400;
+color:#006400;
+}
+
+.btn-outline:hover{
+background:#006400;
+color:#fff;
+}
+
+/* ================= HEADER ================= */
+
+.topbar{
+position:sticky;
+top:0;
+z-index:999;
+background:#ffffffee;
+border-bottom:1px solid #e6edf5;
+}
+
+nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+height:70px;
+}
+
+nav .logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:800;
+font-size:20px;
+}
+
+nav .logo img{
+width:36px;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--secondary);
+font-weight:600;
+}
+
+.menu-btn{
+display:none;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+padding:80px 0 40px;
+}
+
+.hero-wrap{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:40px;
+align-items:center;
+}
+
+.hero h1{
+font-size:48px;
+line-height:1.1;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+color:var(--text);
+max-width:60ch;
+}
+
+.hero-visual img{
+width:100%;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.feature.card{
+background:#fff;
+border-radius:12px;
+padding:22px;
+text-align:center;
+border:1px solid #ebf0f7;
+box-shadow:0 4px 12px rgba(0,0,0,.05);
+transition:transform .25s,box-shadow .25s;
+}
+
+.feature.card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.feature i{
+font-size:28px;
+color:#ff5722;
+margin-bottom:8px;
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
+}
+
+.service.card{
+background:#fff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:var(--shadow);
+display:flex;
+flex-direction:column;
+}
+
+.service.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.service.card .body{
+padding:20px;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+}
+
+.product.card{
+background:#fff;
+border-radius:12px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:transform .25s;
+}
+
+.product.card:hover{
+transform:translateY(-6px);
+}
+
+.product img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.product .price-text{
+font-size:.9rem;
+color:#666;
+}
+
+.product .price-amount{
+font-weight:bold;
+font-size:1.1rem;
+}
+
+/* ================= TESTIMONIAL ================= */
+
+.testi-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.quote.card{
+background:#fff;
+padding:20px;
+text-align:center;
+border-radius:12px;
+box-shadow:var(--shadow);
+}
+
+.testimonial-img{
+width:70px;
+height:70px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+.stars{
+color:#FFD700;
+}
+
+/* ================= TRUST BAR ================= */
+
+.trust-bar{
+background:#fff;
+padding:30px 0;
+text-align:center;
+}
+
+.trust-bar-container{
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:8px;
+padding:8px 16px;
+border-radius:40px;
+background:#f6f8fc;
+text-decoration:none;
+color:#333;
+font-size:14px;
+transition:.25s;
+}
+
+.brand:hover{
+background:#FF7F2A;
+color:#fff;
+}
+
+/* ================= FLOAT WHATSAPP ================= */
+
+.wa-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+border-radius:50px;
+padding:10px 16px;
+display:flex;
+align-items:center;
+gap:8px;
+font-weight:600;
+text-decoration:none;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+transition:transform .2s;
+z-index:999;
+}
+
+.wa-float:hover{
+transform:translateY(-3px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:var(--secondary);
+color:#d9e6f5;
+padding:40px 0;
+}
+
+footer .top{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:20px;
+}
+
+footer a{
+color:#d9e6f5;
+text-decoration:none;
+}
+
+footer .bottom{
+margin-top:20px;
+border-top:1px solid rgba(255,255,255,.15);
+padding-top:15px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px){
+
+.hero-wrap{
+grid-template-columns:1fr;
+}
+
+footer .top{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:720px){
+
+nav ul{
+display:none;
+}
+
+.menu-btn{
+display:inline-flex;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+.products,
+.services,
+.testi-grid{
+grid-template-columns:1fr;
+}
+
+footer .top{
+grid-template-columns:1fr;
+}
+
+}

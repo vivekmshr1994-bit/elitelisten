@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Elite Listen Hearing Care</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; }
+        .form-container { max-width: 480px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+        h2 { color: #1a73e8; text-align: center; margin-top: 0; }
+        label { font-size: 13px; color: #555; font-weight: 600; display: block; margin-top: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 6px 0 12px 0; border: 1px solid #ced4da; border-radius: 8px; box-sizing: border-box; font-size: 15px; background-color: #fafafa; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #1a73e8; background-color: #fff; }
+        .row { display: flex; gap: 15px; }
+        .row div { flex: 1; }
+        button { width: 100%; padding: 15px; background-color: #25D366; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; margin-top: 10px; transition: all 0.3s ease; }
+        button:hover { background-color: #128C7E; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Elite Listen Appointment</h2>
+    <form id="eliteContactForm" action="https://formspree.io/f/xreyaqaa" method="POST">
+        
+        <label>Full Name</label>
+        <input type="text" name="Name" id="name" placeholder="Enter your name" required>
+
+        <div class="row">
+            <div>
+                <label>Phone Number</label>
+                <input type="tel" name="Phone" id="phone" placeholder="88007..." required>
+            </div>
+            <div>
+                <label>Email ID</label>
+                <input type="email" name="Email" id="email" placeholder="example@mail.com" required>
+            </div>
+        </div>
+
+        <label>Select Service</label>
+        <select name="Service" id="service" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option value="Free Hearing Test">Free Hearing Test</option>
+            <option value="Hearing Aid Trial">Hearing Aid Trial / Fitting</option>
+            <option value="Hearing Aid Repair/Service">Hearing Aid Repair/Service</option>
+            <option value="Audiometry Test">Audiometry Test</option>
+            <option value="Consultation">General Consultation</option>
+        </select>
+
+        <label>Preferred Date & Time</label>
+        <div class="row">
+            <div>
+                <input type="date" name="ApptDate" id="apptDate" required>
+            </div>
+            <div>
+                <input type="time" name="ApptTime" id="apptTime" required>
+            </div>
+        </div>
+
+        <label>Additional Details (Optional)</label>
+        <textarea name="Message" id="message" rows="2" placeholder="Tell us more..."></textarea>
+        
+        <button type="submit" id="submitBtn">Confirm Booking</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('eliteContactForm').addEventListener('submit', function(e) {
+        // 1. Capture All Fields
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const service = document.getElementById('service').value;
+        const date = document.getElementById('apptDate').value;
+        const time = document.getElementById('apptTime').value;
+        const msg = document.getElementById('message').value || "No additional message";
+        const myWhatsApp = "918800792198"; 
+
+        // 2. Format a professional WhatsApp message
+        const text = `*NEW APPOINTMENT - ELITE LISTEN*\n\n` +
+                     `👤 *Patient:* ${name}\n` +
+                     `📞 *Phone:* ${phone}\n` +
+                     `👂 *Service:* ${service}\n` +
+                     `📅 *Date:* ${date}\n` +
+                     `⏰ *Time:* ${time}\n` +
+                     `💬 *Note:* ${msg}`;
+
+        // 3. Open WhatsApp link
+        const whatsappUrl = `https://wa.me/${myWhatsApp}?text=${encodeURIComponent(text)}`;
+        window.open(whatsappUrl, '_blank');
+        
+        // Formspree sends the copy to contact@elitelisten.com automatically.
+    });
+</script>
+
+
+
+</body>
+</html>
